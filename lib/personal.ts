@@ -3,19 +3,24 @@
 
 export interface Experience {
   company: string
-  companyEn: string
   role: string
-  roleEn?: string
-  from: number
-  to?: number
+  period: string
   url?: string
+  highlights?: string[]
 }
 
 export const experience: Experience[] = [
-  { company: '佐玩 Zolplay', companyEn: 'Zolplay', role: '创始人 & 创意总监', roleEn: 'Founder & Creative Director', from: 2021, url: 'https://zolplay.com' },
-  { company: 'very very spaceship', companyEn: 'very very spaceship', role: '软件工程师 II', roleEn: 'Software Engineer II', from: 2018, to: 2020 },
-  { company: '8ninths', companyEn: '8ninths', role: '全栈与 AR 工程师', roleEn: 'Full-stack & AR Engineer', from: 2017, to: 2018 },
-  { company: 'Abletive 电子音乐社区', companyEn: 'Abletive', role: '创始人 & 独立开发者', roleEn: 'Founder & indie dev', from: 2014, to: 2016 },
+  {
+    company: 'Compunnel Inc.',
+    role: 'Full Stack Developer Intern',
+    period: 'November 2026 – Present',
+    highlights: [
+      'Contributing to the development of ProcurOne by working across the existing frontend and backend codebase.',
+      'Exploring and understanding the existing application architecture, codebase, and workflows to identify areas for improvement and implement changes.',
+      'Fixing bugs, developing new reusable UI components, and enhancing existing features to improve application functionality and user experience.',
+      'Collaborating with the development team to implement code changes, troubleshoot issues, and maintain consistency with existing development practices.',
+    ],
+  },
 ]
 
 export interface Record_ {

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 
 import { Bookshelf } from '~/components/bookshelf'
+import { ExperienceList } from '~/components/experience-list'
 import { ExternalLabel } from '~/components/external-mark'
 import { HomeIntroduction } from '~/components/home-introduction'
 import { NavCards, PhotoNavCard } from '~/components/nav-cards'
@@ -133,8 +134,17 @@ export async function HomePageView({ locale }: { locale: Locale }) {
         }
       />
 
+      {experience.length > 0 && (
+        <section className="mt-16">
+          <SectionTitle index={nextSectionIndex()} delay={120}>
+            Experience
+          </SectionTitle>
+          <ExperienceList items={experience} />
+        </section>
+      )}
+
       <section className="mt-16">
-        <SectionTitle index={nextSectionIndex()} delay={120}>
+        <SectionTitle index={nextSectionIndex()} delay={160}>
           Projects
         </SectionTitle>
         <ul className="mt-4 flex flex-col">
@@ -142,7 +152,7 @@ export async function HomePageView({ locale }: { locale: Locale }) {
             <li
               key={project.name}
               className="enter-swing hairline-top"
-              style={{ '--enter-delay': `${150 + i * 40}ms` } as React.CSSProperties}
+              style={{ '--enter-delay': `${190 + i * 40}ms` } as React.CSSProperties}
             >
               <Link
                 href={
