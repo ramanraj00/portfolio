@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useId, useState } from 'react'
 
 import { ExternalLabel } from '~/components/external-mark'
@@ -7,8 +8,9 @@ import type { Experience } from '~/lib/personal'
 
 /**
  * Interactive experience rows matching the homepage hairline register.
- * Each role with work highlights carries a compact chevron toggle on the right
- * that smoothly reveals all work highlights underneath without an inner scrollbar.
+ * Each role shows a square company mark, role, timeline/location, and a compact
+ * chevron toggle on the right that smoothly reveals all work highlights above
+ * the closing hairline divider.
  */
 export function ExperienceList({ items }: { items: Experience[] }) {
   const baseId = useId()
@@ -37,10 +39,25 @@ export function ExperienceList({ items }: { items: Experience[] }) {
         return (
           <li
             key={`${job.company}-${job.role}-${job.period}`}
-            className="enter-swing hairline-top"
+            className="enter-swing experience-item hairline-top"
             style={{ '--enter-delay': `${150 + i * 40}ms` } as React.CSSProperties}
           >
-            <div className="experience-row text-sm">
+            <div
+              className="experience-row text-sm"
+              data-has-logo={job.logo ? 'true' : undefined}
+            >
+              {job.logo && (
+                <span className="experience-logo-frame" aria-hidden="true">
+                  <Image
+                    src={job.logo}
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="experience-logo"
+                  />
+                </span>
+              )}
+
               <div className="experience-details">
                 {job.url ? (
                   <a
@@ -61,52 +78,51 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                 </span>
               </div>
 
-              <div className="experience-meta">
-                <div className="experience-time">
-                  <span className="experience-date text-muted-foreground tabular-nums">
-                    {job.period}
+              <div className="experience-time">
+                <span className="experience-date text-muted-foreground tabular-nums">
+                  {job.period}
+                </span>
+                {job.location && (
+                  <span className="experience-location text-muted-foreground">
+                    {job.location}
                   </span>
-                  {job.location && (
-                    <span className="experience-location text-muted-foreground">
-                      {job.location}
-                    </span>
-                  )}
-                </div>
-                {hasHighlights && (
-                  <button
-                    id={triggerId}
-                    type="button"
-                    className="experience-toggle"
-                    data-open={isOpen ? 'true' : undefined}
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    aria-label={
-                      isOpen
-                        ? `Hide work details for ${job.company}`
-                        : `Show work details for ${job.company}`
-                    }
-                    title={isOpen ? 'Hide work details' : 'Show work details'}
-                    onClick={() => toggleIndex(i)}
-                  >
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      aria-hidden="true"
-                      className="experience-chevron"
-                    >
-                      <path
-                        d="M2.75 4.5 6 7.75 9.25 4.5"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
                 )}
               </div>
+
+              {hasHighlights && (
+                <button
+                  id={triggerId}
+                  type="button"
+                  className="experience-toggle"
+                  data-open={isOpen ? 'true' : undefined}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  aria-label={
+                    isOpen
+                      ? `Hide work details for ${job.company}`
+                      : `Show work details for ${job.company}`
+                  }
+                  title={isOpen ? 'Hide work details' : 'Show work details'}
+                  onClick={() => toggleIndex(i)}
+                >
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    aria-hidden="true"
+                    className="experience-chevron"
+                  >
+                    <path
+                      d="M2.75 4.5 6 7.75 9.25 4.5"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+              )}
             </div>
 
             {hasHighlights && (
