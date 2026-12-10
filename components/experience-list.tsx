@@ -3,13 +3,12 @@
 import { useId, useState } from 'react'
 
 import { ExternalLabel } from '~/components/external-mark'
-import { ScrollAreaY } from '~/components/ui/scroll-area'
 import type { Experience } from '~/lib/personal'
 
 /**
  * Interactive experience rows matching the homepage hairline register.
  * Each role with work highlights carries a compact chevron toggle on the right
- * that smoothly reveals a vertically scrollable summary list underneath.
+ * that smoothly reveals all work highlights underneath without an inner scrollbar.
  */
 export function ExperienceList({ items }: { items: Experience[] }) {
   const baseId = useId()
@@ -47,7 +46,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                   <a
                     href={job.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="experience-company font-medium text-foreground transition-colors duration-150 ease-[ease] hover:text-foreground"
                   >
                     <ExternalLabel>{job.company}</ExternalLabel>
@@ -63,9 +62,16 @@ export function ExperienceList({ items }: { items: Experience[] }) {
               </div>
 
               <div className="experience-meta">
-                <span className="experience-date text-muted-foreground tabular-nums">
-                  {job.period}
-                </span>
+                <div className="experience-time">
+                  <span className="experience-date text-muted-foreground tabular-nums">
+                    {job.period}
+                  </span>
+                  {job.location && (
+                    <span className="experience-location text-muted-foreground">
+                      {job.location}
+                    </span>
+                  )}
+                </div>
                 {hasHighlights && (
                   <button
                     id={triggerId}
@@ -115,15 +121,13 @@ export function ExperienceList({ items }: { items: Experience[] }) {
               >
                 <div className="experience-panel-inner">
                   <div className="experience-work-shell">
-                    <ScrollAreaY className="experience-scroller">
-                      <ul className="experience-highlights">
-                        {job.highlights!.map((highlight, idx) => (
-                          <li key={idx} className="experience-highlight">
-                            {highlight}
-                          </li>
-                        ))}
-                      </ul>
-                    </ScrollAreaY>
+                    <ul className="experience-highlights">
+                      {job.highlights!.map((highlight, idx) => (
+                        <li key={idx} className="experience-highlight">
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </div>

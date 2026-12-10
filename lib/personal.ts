@@ -5,6 +5,7 @@ export interface Experience {
   company: string
   role: string
   period: string
+  location?: string
   url?: string
   highlights?: string[]
 }
@@ -14,6 +15,8 @@ export const experience: Experience[] = [
     company: 'Compunnel Inc.',
     role: 'Full Stack Developer Intern',
     period: 'November 2026 – Present',
+    location: 'Noida-142 · Onsite',
+    url: 'https://www.linkedin.com/company/compunnel-software-group/',
     highlights: [
       'Contributing to the development of ProcurOne by working across the existing frontend and backend codebase.',
       'Exploring and understanding the existing application architecture, codebase, and workflows to identify areas for improvement and implement changes.',
